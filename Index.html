@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Neely 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        /* 💎 expensive cinematic background */
+        background: radial-gradient(circle at top, #0b0b1a, #000000 70%);
+        overflow: hidden;
+        color: white;
+    }
+
+    /* soft luxury light */
+    .glow {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(255, 192, 203, 0.12), transparent 60%);
+        filter: blur(120px);
+        top: -200px;
+        left: -150px;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 2;
+        max-width: 650px;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 2.4em;
+        background: linear-gradient(90deg, #ffb6c1, #ff4d6d, #ffd1dc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* 💎 luxury glass card */
+    .card {
+        margin-top: 25px;
+        padding: 30px;
+        border-radius: 22px;
+
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(18px);
+
+        border: 1px solid rgba(255, 182, 193, 0.15);
+        box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+
+        min-height: 140px;
+
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 15px 60px rgba(255, 105, 180, 0.15);
+    }
+
+    .text {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #f5f5f5;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+    }
+
+    /* 💖 soft luxury button */
+    button {
+        margin-top: 22px;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 40px;
+
+        background: linear-gradient(90deg, #ff4d6d, #ff9aa2);
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+
+        box-shadow: 0 0 25px rgba(255, 77, 109, 0.25);
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(255, 77, 109, 0.45);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+    <h1>For My Heart, Mi Rey 💖</h1>
+
+    <div class="card">
+        <div class="text" id="message">
+            Touch the button… and listen to my heart speak softly to you.
+        </div>
+    </div>
+
+    <button onclick="nextMessage()">Open my heart 💌</button>
+</div>
+
+<script>
+
+// 💖 more emotional, soft “expensive” love messages
+const messages = [];
+
+const templates = [
+"My love… sometimes I just sit quietly and realize how deeply my heart belongs to you 💖",
+"Every thought of you feels like a soft whisper in my soul… calm, warm, and endless ✨",
+"You are not just someone I love… you are the place my heart calls home 🫶",
+"If my heart could speak, it would only say your name… over and over again 💍",
+"Loving you feels gentle… like peace I never knew existed 🌙",
+"You make my world feel softer, even on the hardest days ❤️",
+"I don’t chase happiness anymore… because I found it in you 💎",
+"You are the most beautiful feeling I never knew I was missing 💖",
+"My heart is not loud about you… it is certain, quiet, and deeply true 🤍",
+"If forever had a sound, it would sound like your presence in my life ✨"
+];
+
+// 🔁 build 100 soft luxury messages
+for (let i = 0; i < 100; i++) {
+    messages.push(templates[i % templates.length]);
+}
+
+let index = 0;
+let typingSpeed = 28;
+
+function typeText(text, i = 0) {
+    const el = document.getElementById("message");
+
+    if (i === 0) el.innerHTML = "";
+
+    if (i < text.length) {
+        el.innerHTML += text.charAt(i);
+        setTimeout(() => typeText(text, i + 1), typingSpeed);
+    }
+}
+
+function nextMessage() {
+    typeText(messages[index]);
+    index++;
+
+    if (index >= messages.length) {
+        index = 0;
+    }
+}
+
+</script>
+
+</body>
+</html>
